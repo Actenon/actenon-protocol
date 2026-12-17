@@ -113,7 +113,7 @@ jobs:
         run: bun test
 
       - name: Set up Node.js (plain-Node import check)
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "20"
 
@@ -149,7 +149,7 @@ jobs:
           bun-version: 1.3.x
 
       - name: Set up Node.js (for npm pack)
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "20"
 
