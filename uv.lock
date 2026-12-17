@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10"
 resolution-markers = [
     "python_full_version >= '3.11'",
@@ -8,33 +8,51 @@ resolution-markers = [
 
 [[package]]
 name = "actenon-protocol"
-version = "1.1.0"
+version = "1.6.0"
 source = { editable = "." }
-dependencies = [
+
+[package.optional-dependencies]
+all = [
     { name = "jsonschema" },
     { name = "pydantic" },
     { name = "pyyaml" },
     { name = "rfc8785" },
 ]
-
-[package.optional-dependencies]
+conformance = [
+    { name = "jsonschema" },
+    { name = "rfc8785" },
+]
 dev = [
     { name = "build" },
+    { name = "jsonschema" },
+    { name = "pydantic" },
     { name = "pytest" },
+    { name = "pyyaml" },
+    { name = "rfc8785" },
     { name = "ruff" },
+]
+types = [
+    { name = "pydantic" },
+]
+yaml = [
+    { name = "pyyaml" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "actenon-protocol", extras = ["all"], marker = "extra == 'dev'" },
+    { name = "actenon-protocol", extras = ["conformance"], marker = "extra == 'all'" },
+    { name = "actenon-protocol", extras = ["types"], marker = "extra == 'all'" },
+    { name = "actenon-protocol", extras = ["yaml"], marker = "extra == 'all'" },
     { name = "build", marker = "extra == 'dev'", specifier = ">=1.2" },
-    { name = "jsonschema", specifier = ">=4.23,<5" },
-    { name = "pydantic", specifier = ">=2.5,<3" },
+    { name = "jsonschema", marker = "extra == 'conformance'", specifier = ">=4.23,<5" },
+    { name = "pydantic", marker = "extra == 'types'", specifier = ">=2.5,<3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
-    { name = "pyyaml", specifier = ">=6.0,<7" },
-    { name = "rfc8785", specifier = ">=0.1.4,<1" },
+    { name = "pyyaml", marker = "extra == 'yaml'", specifier = ">=6.0,<7" },
+    { name = "rfc8785", marker = "extra == 'conformance'", specifier = ">=0.1.4,<1" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.8" },
 ]
-provides-extras = ["dev"]
+provides-extras = ["types", "yaml", "conformance", "all", "dev"]
 
 [[package]]
 name = "annotated-types"
