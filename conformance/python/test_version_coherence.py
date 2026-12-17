@@ -133,6 +133,18 @@ def test_repo_findings_waiver_is_valid_for_candidate_and_blocked_for_release(
     monkeypatch.setattr(mod, "pypi_latest", lambda _pkg: Version("1.4.0"))
     monkeypatch.setattr(mod, "newest_release_tag", lambda: Version("1.4.0"))
     monkeypatch.setattr(mod, "version_bump_age_seconds", lambda _v: 20 * 86400)
+    validate_waiver = mod.validate_staged_candidate_waiver
+    monkeypatch.setattr(
+        mod,
+        "validate_staged_candidate_waiver",
+        lambda package, staged, published, **kwargs: validate_waiver(
+            package,
+            staged,
+            published,
+            today=date(2026, 12, 17),
+            **kwargs,
+        ),
+    )
 
     # Candidate mode (`--mode main`) passes with explicit RELEASE_BLOCKED warning:
     assert mod.main(["--mode", "main"]) == 0

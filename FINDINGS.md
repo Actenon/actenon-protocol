@@ -99,7 +99,7 @@ reporting `RELEASE_BLOCKED` until `v1.6.0` is tagged and published to PyPI:
   "status": "RELEASE_BLOCKED",
   "owner": "rossbuckley1990-hash",
   "reason": "Staged candidate awaiting owner-authorised v1.6.0 tag and PyPI publication after cross-repo acceptance gates pass.",
-  "expires_at": "2026-11-08"
+  "expires_at": "2026-12-31"
 }
 ```
 
