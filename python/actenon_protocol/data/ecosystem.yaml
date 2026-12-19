@@ -1,23 +1,27 @@
 version: 1
 repos:
-  - name: actenon-protocol
-    role: The neutral wire contract — what every artefact looks like on the wire
+  - name: actenon-scan
+    role: "Step 1 — free static scanner: finds agent tools that reach consequential actions without a guard"
     depends_on: []
-    pypi: actenon-protocol
-    npm: "@actenon/protocol-types"
-  - name: actenon-kernel
-    role: The open verifier — defines what a valid proof is
-    depends_on: [actenon-protocol]
-    pypi: actenon-kernel
+    pypi: actenon-scan
+  - name: actenon-airlock
+    role: "Step 2 — runtime boundary: credentials held by a supervisor outside the agent's container; signed receipts"
+    depends_on: [actenon-scan, actenon-permit, actenon-kernel, actenon-protocol]
+    url: https://github.com/Actenon/actenon-airlock
   - name: actenon-permit
-    role: The developer on-ramp and authority broker
+    role: Internal layer — grant and policy library that Airlock calls; not an entry point
     depends_on: [actenon-kernel, actenon-protocol]
     pypi: actenon-permit
     npm: "@actenon/sdk"
-  - name: actenon-scan
-    role: The independent static-analysis scanner
+  - name: actenon-kernel
+    role: Internal layer — verifies a proof against the exact action before a side effect
+    depends_on: [actenon-protocol]
+    pypi: actenon-kernel
+  - name: actenon-protocol
+    role: Internal spec — wire formats for proofs, receipts and refusals
     depends_on: []
-    pypi: actenon-scan
+    pypi: actenon-protocol
+    npm: "@actenon/protocol-types"
   - name: sdk-go
     role: Go verifier SDK — protected-endpoint proof verification in Go
     depends_on: [actenon-protocol]
