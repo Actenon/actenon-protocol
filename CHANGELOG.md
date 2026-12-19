@@ -12,7 +12,17 @@ git tags, and PyPI carry). The **wire protocol** version is declared separately 
 (`PROTOCOL_VERSION`) and only changes when wire semantics change. The two may
 legitimately diverge; see VERSIONING.md § "Protocol version vs package version".
 
-## [1.6.0] — unreleased
+## [1.6.1]
+
+### Changed
+
+* `ecosystem.yaml` (packaged as `actenon_protocol/data/ecosystem.yaml`) now
+  lists `actenon-scan` as step 1 and `actenon-airlock` as step 2, and describes
+  `actenon-permit`, `actenon-kernel` and `actenon-protocol` as internal layers.
+  The README tables in scan, permit and kernel are rendered from this file.
+  No wire-format, schema, vector or API changes; wire version stays `1.3.0`.
+
+## [1.6.0]
 
 ### Added
 
